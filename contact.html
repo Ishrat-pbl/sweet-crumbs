@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location & Contact | Sweet Crumbs Bakery</title>
+  <meta name="description" content="Find Sweet Crumbs Bakery — address, opening hours, phone, email and a map. Get in touch with us." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="logo"><span>🎂</span> Sweet Crumbs</a>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Location</a></li>
+        <li><a href="order.html" class="cart-link">🛒 Cart <span class="cart-count">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <h1>Visit & Contact Us</h1>
+    <p>Come say hello, or reach out — we'd love to hear from you</p>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Location</div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left: info + hours -->
+        <div>
+          <div class="info-card">
+            <h3 style="margin-bottom:20px;">Bakery Details</h3>
+            <div class="info-item">
+              <span class="icon">📍</span>
+              <div>
+                <h4>Address</h4>
+                <p>128 Baker Street, Riverside, CA 92501, USA</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="icon">📞</span>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:+19515550142">(951) 555-0142</a></p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="icon">✉️</span>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:hello@sweetcrumbs.com">hello@sweetcrumbs.com</a></p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="icon">🚚</span>
+              <div>
+                <h4>Delivery Area</h4>
+                <p>Free delivery on orders over $60 within 10 miles of Riverside.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3 style="margin-bottom:16px;">Opening Hours</h3>
+            <table class="hours-table">
+              <tr><td>Monday – Friday</td><td>7:00 AM – 7:00 PM</td></tr>
+              <tr><td>Saturday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Sunday</td><td>9:00 AM – 3:00 PM</td></tr>
+              <tr><td>Public Holidays</td><td>9:00 AM – 2:00 PM</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: map + contact form -->
+        <div>
+          <iframe
+            class="map-embed"
+            title="Sweet Crumbs Bakery location map"
+            src="https://www.google.com/maps?q=Riverside,CA&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <div class="info-card" style="margin-top:24px;">
+            <h3 style="margin-bottom:16px;">Send us a message</h3>
+            <form id="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Name</label>
+                  <input type="text" id="c-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="c-email">Email</label>
+                  <input type="email" id="c-email" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="c-subject">Subject</label>
+                <input type="text" id="c-subject" placeholder="Custom cake enquiry, feedback, etc." />
+              </div>
+              <div class="form-group">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" required placeholder="How can we help?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo">🎂 Sweet Crumbs</div>
+          <p>Handcrafted cakes and pastries baked fresh every day since 2014.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Location</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="products.html">Cakes</a></li>
+            <li><a href="products.html">Cupcakes</a></li>
+            <li><a href="products.html">Pastries</a></li>
+            <li><a href="products.html">Custom Orders</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit Us</h4>
+          <ul>
+            <li>📍 128 Baker Street, Riverside, CA 92501</li>
+            <li>📞 (951) 555-0142</li>
+            <li>✉️ hello@sweetcrumbs.com</li>
+            <li>🕒 Mon–Sat: 7am–7pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span class="year">2026</span> Sweet Crumbs Bakery. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

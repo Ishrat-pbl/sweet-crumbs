@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart & Checkout | Sweet Crumbs Bakery</title>
+  <meta name="description" content="Review your cart, choose pickup or delivery, enter your details and place your order online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="logo"><span>🎂</span> Sweet Crumbs</a>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Location</a></li>
+        <li><a href="order.html" class="cart-link active">🛒 Cart <span class="cart-count">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <h1>Your Order</h1>
+    <p>Review your treats, then choose pickup or delivery at checkout</p>
+    <div class="breadcrumb"><a href="index.html">Home</a> / Cart</div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="order-layout">
+
+        <!-- Cart items -->
+        <div>
+          <h2 style="margin-bottom:20px;">Cart Items</h2>
+          <div id="cart-items" class="cart-items"></div>
+        </div>
+
+        <!-- Summary + checkout -->
+        <aside id="cart-summary" class="summary">
+          <h3>Order Summary</h3>
+
+          <form id="order-form">
+            <!-- Delivery method -->
+            <div class="delivery-options">
+              <label class="delivery-option selected">
+                <input type="radio" name="delivery" value="delivery" checked />
+                <span class="opt-label"><strong>🚚 Delivery</strong><small>Same-day within 10 miles · Free over $60</small></span>
+              </label>
+              <label class="delivery-option">
+                <input type="radio" name="delivery" value="pickup" />
+                <span class="opt-label"><strong>🏪 Store Pickup</strong><small>Ready in ~2 hours · Always free</small></span>
+              </label>
+            </div>
+
+            <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+            <div class="summary-row"><span>Delivery</span><span id="sum-delivery">$0.00</span></div>
+            <div class="summary-row"><span>Tax (8%)</span><span id="sum-tax">$0.00</span></div>
+            <div class="summary-row total"><span>Total</span><span id="sum-total">$0.00</span></div>
+            <p id="free-delivery-hint" class="form-note" style="color:var(--pink-dark); display:none; margin-bottom:14px;"></p>
+
+            <h3 style="font-size:1.2rem; margin:24px 0 16px;">Your Details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="o-name">Full name</label>
+                <input type="text" id="o-name" required />
+              </div>
+              <div class="form-group">
+                <label for="o-phone">Phone</label>
+                <input type="tel" id="o-phone" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="o-email">Email</label>
+              <input type="email" id="o-email" required />
+            </div>
+
+            <!-- Delivery address (hidden for pickup) -->
+            <div id="address-group">
+              <div class="form-group">
+                <label for="o-address">Delivery address</label>
+                <input type="text" id="o-address" placeholder="Street address" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="o-city">City</label>
+                  <input type="text" id="o-city" />
+                </div>
+                <div class="form-group">
+                  <label for="o-zip">ZIP code</label>
+                  <input type="text" id="o-zip" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="o-date">Preferred date</label>
+              <input type="date" id="o-date" required />
+            </div>
+            <div class="form-group">
+              <label for="o-notes">Special instructions</label>
+              <textarea id="o-notes" placeholder="Message on the cake, allergies, delivery notes…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+            <p class="form-note" style="text-align:center; margin-top:10px;">This is a demo checkout — no payment is taken.</p>
+          </form>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Order confirmation modal -->
+  <div id="order-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="icon">🎉</div>
+      <h2>Order Confirmed!</h2>
+      <p>Thank you for your order. We've received it and will start baking right away. A confirmation has been sent to your email.</p>
+      <div class="order-ref">Order Ref: <span id="order-ref">SC-000000</span></div>
+      <a href="products.html" class="btn btn-primary btn-block" onclick="closeModal()">Continue Shopping</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo">🎂 Sweet Crumbs</div>
+          <p>Handcrafted cakes and pastries baked fresh every day since 2014.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Location</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="products.html">Cakes</a></li>
+            <li><a href="products.html">Cupcakes</a></li>
+            <li><a href="products.html">Pastries</a></li>
+            <li><a href="products.html">Custom Orders</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit Us</h4>
+          <ul>
+            <li>📍 128 Baker Street, Riverside, CA 92501</li>
+            <li>📞 (951) 555-0142</li>
+            <li>✉️ hello@sweetcrumbs.com</li>
+            <li>🕒 Mon–Sat: 7am–7pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span class="year">2026</span> Sweet Crumbs Bakery. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
