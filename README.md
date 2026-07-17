@@ -2,6 +2,8 @@
 
 A responsive static website for a cake shop, built with plain **HTML, CSS, and JavaScript** — no frameworks or build step required.
 
+📋 See [docs/REQUIREMENTS_SPECIFICATION.md](docs/REQUIREMENTS_SPECIFICATION.md) for the full requirements specification (functional requirements, data model, non-functional requirements, and known limitations).
+
 ## Features
 
 - **Home** — hero, highlights, and featured bestsellers
