@@ -22,6 +22,7 @@
         <li><a href="products.html">Menu</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Location</a></li>
+        <li id="auth-nav-item"><a href="signin.html">👤 Sign In</a></li>
         <li><a href="order.html" class="cart-link active">🛒 Cart <span class="cart-count">0</span></a></li>
       </ul>
     </nav>
@@ -46,6 +47,11 @@
         <!-- Summary + checkout -->
         <aside id="cart-summary" class="summary">
           <h3>Order Summary</h3>
+
+          <div id="auth-required-note" class="auth-required-note" style="display:none;">
+            <span>👤 <strong>Sign in</strong> to order and pay online, or check out as a guest below.</span>
+            <a href="#" id="signin-link" class="btn btn-sm btn-primary">Sign In</a>
+          </div>
 
           <form id="order-form">
             <!-- Delivery method -->
@@ -109,8 +115,50 @@
               <textarea id="o-notes" placeholder="Message on the cake, allergies, delivery notes…"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">Place Order</button>
-            <p class="form-note" style="text-align:center; margin-top:10px;">This is a demo checkout — no payment is taken.</p>
+            <h3 style="font-size:1.2rem; margin:24px 0 16px;">Payment</h3>
+            <div class="payment-options">
+              <label class="payment-option selected">
+                <input type="radio" name="payment" value="card" checked />
+                <span class="opt-label"><strong>💳 Pay Online Now</strong><small>Credit or debit card — secure demo checkout</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cash" />
+                <span class="opt-label"><strong>💵 Cash on Delivery / Pickup</strong><small>Pay when your order arrives</small></span>
+              </label>
+            </div>
+
+            <div id="card-fields" class="card-fields">
+              <div class="card-brand-row">
+                <span class="form-note" style="margin:0;">Card Details</span>
+                <span class="icons">💳</span>
+              </div>
+              <div class="form-group">
+                <label for="card-name">Name on card</label>
+                <input type="text" id="card-name" placeholder="As shown on card" />
+              </div>
+              <div class="form-group">
+                <label for="card-number">Card number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19" />
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry</label>
+                  <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" />
+                </div>
+                <div class="form-group">
+                  <label for="card-cvc">CVC</label>
+                  <input type="text" id="card-cvc" placeholder="123" inputmode="numeric" maxlength="4" />
+                </div>
+                <div class="form-group">
+                  <label for="card-zip">Billing ZIP</label>
+                  <input type="text" id="card-zip" placeholder="00000" />
+                </div>
+              </div>
+              <p class="secure-note">🔒 This is a demo form — no real payment is processed and card details are never stored.</p>
+            </div>
+
+            <button type="submit" id="place-order-btn" class="btn btn-primary btn-block">Pay & Place Order</button>
+            <p class="form-note" style="text-align:center; margin-top:10px;">This is a demo checkout — no real payment is taken or transmitted.</p>
           </form>
         </aside>
 
@@ -121,9 +169,9 @@
   <!-- Order confirmation modal -->
   <div id="order-modal" class="modal-overlay">
     <div class="modal">
-      <div class="icon">🎉</div>
-      <h2>Order Confirmed!</h2>
-      <p>Thank you for your order. We've received it and will start baking right away. A confirmation has been sent to your email.</p>
+      <div class="icon" id="order-modal-icon">🎉</div>
+      <h2 id="order-modal-title">Order Confirmed!</h2>
+      <p id="order-modal-text">Thank you for your order. We've received it and will start baking right away. A confirmation has been sent to your email.</p>
       <div class="order-ref">Order Ref: <span id="order-ref">SC-000000</span></div>
       <a href="products.html" class="btn btn-primary btn-block" onclick="closeModal()">Continue Shopping</a>
     </div>
@@ -176,6 +224,7 @@
   </footer>
 
   <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
