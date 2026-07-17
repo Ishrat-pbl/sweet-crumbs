@@ -221,6 +221,11 @@ function selectedDelivery() {
   return el ? el.value : "delivery";
 }
 
+function selectedPayment() {
+  const el = document.querySelector('input[name="payment"]:checked');
+  return el ? el.value : "card";
+}
+
 function renderSummary() {
   const subtotal = cartSubtotal();
   const method = selectedDelivery();
@@ -283,19 +288,170 @@ function initOrderForm() {
   });
   toggleAddressField();
 
+  // react to payment option changes
+  document.querySelectorAll('input[name="payment"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      togglePaymentFields();
+    });
+  });
+  togglePaymentFields();
+
+  // Pre-fill details + show sign-in banner based on auth state
+  initAuthAwareCheckout();
+
+  // format card number / expiry as the user types
+  const cardNumber = document.getElementById("card-number");
+  if (cardNumber) {
+    cardNumber.addEventListener("input", () => {
+      let digits = cardNumber.value.replace(/\D/g, "").slice(0, 16);
+      cardNumber.value = digits.replace(/(.{4})/g, "$1 ").trim();
+    });
+  }
+  const cardExpiry = document.getElementById("card-expiry");
+  if (cardExpiry) {
+    cardExpiry.addEventListener("input", () => {
+      let digits = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+      if (digits.length > 2) digits = digits.slice(0, 2) + "/" + digits.slice(2);
+      cardExpiry.value = digits;
+    });
+  }
+  const cardCvc = document.getElementById("card-cvc");
+  if (cardCvc) {
+    cardCvc.addEventListener("input", () => {
+      cardCvc.value = cardCvc.value.replace(/\D/g, "").slice(0, 4);
+    });
+  }
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (cartItemCount() === 0) {
       showToast("Your cart is empty — add some treats first!");
       return;
     }
+
+    const paymentMethod = selectedPayment();
+
+    // Basic card validation for the "pay online" demo path
+    if (paymentMethod === "card") {
+      const cardName = document.getElementById("card-name").value.trim();
+      const cardNumberVal = document.getElementById("card-number").value.replace(/\s/g, "");
+      const cardExpiryVal = document.getElementById("card-expiry").value.trim();
+      const cardCvcVal = document.getElementById("card-cvc").value.trim();
+
+      if (!cardName || cardNumberVal.length < 15 || !/^\d{2}\/\d{2}$/.test(cardExpiryVal) || cardCvcVal.length < 3) {
+        showToast("Please enter valid card details, or switch to Cash on Delivery.");
+        return;
+      }
+    }
+
+    const deliveryMethod = selectedDelivery();
+    const cart = loadCart();
+    const items = Object.entries(cart).map(([id, qty]) => {
+      const p = getProduct(id);
+      return { id, name: p ? p.name : id, price: p ? p.price : 0, qty };
+    });
+    const subtotal = cartSubtotal();
+    const delivery = deliveryMethod === "delivery" ? (subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE) : 0;
+    const tax = subtotal * TAX_RATE;
+    const total = subtotal + delivery + tax;
+
     const ref = "SC-" + Math.floor(100000 + Math.random() * 900000);
+    const email = document.getElementById("o-email").value;
+
+    const order = {
+      ref,
+      email,
+      name: document.getElementById("o-name").value,
+      items,
+      subtotal,
+      delivery,
+      tax,
+      total,
+      deliveryMethod,
+      paymentMethod,
+      placedAt: new Date().toISOString()
+    };
+
+    if (typeof saveOrder === "function") {
+      saveOrder(order);
+    }
+
+    const titleEl = document.getElementById("order-modal-title");
+    const textEl = document.getElementById("order-modal-text");
+    const iconEl = document.getElementById("order-modal-icon");
+    if (paymentMethod === "card") {
+      if (iconEl) iconEl.textContent = "✅";
+      if (titleEl) titleEl.textContent = "Payment Successful!";
+      if (textEl) textEl.textContent = "Your card payment of " + money(total) + " was processed (demo) and your order is confirmed. We'll start baking right away!";
+    } else {
+      if (iconEl) iconEl.textContent = "🎉";
+      if (titleEl) titleEl.textContent = "Order Confirmed!";
+      if (textEl) textEl.textContent = "Thank you for your order. Please have " + money(total) + " ready for cash payment on " + (deliveryMethod === "pickup" ? "pickup" : "delivery") + ".";
+    }
+
     document.getElementById("order-ref").textContent = ref;
     document.getElementById("order-modal").classList.add("show");
     clearCart();
     form.reset();
     renderCart();
+    togglePaymentFields();
+    toggleAddressField();
   });
+}
+
+function togglePaymentFields() {
+  const method = selectedPayment();
+  const cardFields = document.getElementById("card-fields");
+  const placeBtn = document.getElementById("place-order-btn");
+  document.querySelectorAll(".payment-option").forEach((opt) => {
+    const input = opt.querySelector("input");
+    opt.classList.toggle("selected", input && input.checked);
+  });
+  if (!cardFields) return;
+  const cardInputs = cardFields.querySelectorAll("input");
+  if (method === "card") {
+    cardFields.style.display = "block";
+    cardInputs.forEach((i) => (i.required = true));
+    if (placeBtn) placeBtn.textContent = "Pay & Place Order";
+  } else {
+    cardFields.style.display = "none";
+    cardInputs.forEach((i) => (i.required = false));
+    if (placeBtn) placeBtn.textContent = "Place Order (Cash)";
+  }
+}
+
+function initAuthAwareCheckout() {
+  const note = document.getElementById("auth-required-note");
+  const signinLink = document.getElementById("signin-link");
+  const loggedIn = typeof isLoggedIn === "function" && isLoggedIn();
+
+  if (signinLink) {
+    signinLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = typeof withRedirectParam === "function"
+        ? withRedirectParam("signin.html", "order.html")
+        : "signin.html";
+    });
+  }
+
+  if (loggedIn) {
+    if (note) note.style.display = "none";
+    const user = getCurrentUser();
+    if (user) {
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = val || "";
+      };
+      setVal("o-name", user.name);
+      setVal("o-email", user.email);
+      setVal("o-phone", user.phone);
+      setVal("o-address", user.address);
+      setVal("o-city", user.city);
+      setVal("o-zip", user.zip);
+    }
+  } else if (note) {
+    note.style.display = "flex";
+  }
 }
 
 function toggleAddressField() {

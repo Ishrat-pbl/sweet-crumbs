@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | Sweet Crumbs Bakery</title>
+  <meta name="description" content="Create a free Sweet Crumbs Bakery account to order cakes online, save your details, and track orders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="index.html" class="logo"><span>🎂</span> Sweet Crumbs</a>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Location</a></li>
+        <li id="auth-nav-item"><a href="signin.html">👤 Sign In</a></li>
+        <li><a href="order.html" class="cart-link">🛒 Cart <span class="cart-count">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="auth-wrap">
+    <div class="auth-card">
+      <div class="icon-badge">🎂</div>
+      <h1>Create your account</h1>
+      <p class="auth-subtitle">Sign up to order cakes online with delivery or pickup</p>
+
+      <div id="auth-error" class="auth-error"></div>
+      <div id="auth-success" class="auth-success"></div>
+
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="su-name">Full name</label>
+          <input type="text" id="su-name" required autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="su-email">Email</label>
+          <input type="email" id="su-email" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="su-phone">Phone</label>
+          <input type="tel" id="su-phone" autocomplete="tel" />
+        </div>
+        <div class="form-group">
+          <label for="su-password">Password</label>
+          <div class="password-field">
+            <input type="password" id="su-password" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="toggle-password" data-target="su-password" aria-label="Show password">👁️</button>
+          </div>
+          <p class="form-note">At least 6 characters.</p>
+        </div>
+        <div class="form-group">
+          <label for="su-password2">Confirm password</label>
+          <div class="password-field">
+            <input type="password" id="su-password2" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="toggle-password" data-target="su-password2" aria-label="Show password">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        <p class="form-note" style="text-align:center; margin-top:10px;">This is a demo account stored only in your browser.</p>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="signin.html">Sign in</a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo">🎂 Sweet Crumbs</div>
+          <p>Handcrafted cakes and pastries baked fresh every day since 2014.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Menu</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Location</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="products.html">Cakes</a></li>
+            <li><a href="products.html">Cupcakes</a></li>
+            <li><a href="products.html">Pastries</a></li>
+            <li><a href="products.html">Custom Orders</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit Us</h4>
+          <ul>
+            <li>📍 128 Baker Street, Riverside, CA 92501</li>
+            <li>📞 (951) 555-0142</li>
+            <li>✉️ hello@sweetcrumbs.com</li>
+            <li>🕒 Mon–Sat: 7am–7pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span class="year">2026</span> Sweet Crumbs Bakery. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("signup-form");
+      const errorBox = document.getElementById("auth-error");
+      const successBox = document.getElementById("auth-success");
+
+      if (isLoggedIn()) {
+        window.location.replace(getRedirectTarget("account.html"));
+        return;
+      }
+
+      document.querySelectorAll(".toggle-password").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.dataset.target);
+          if (!input) return;
+          input.type = input.type === "password" ? "text" : "password";
+          btn.textContent = input.type === "password" ? "👁️" : "🙈";
+        });
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorBox.classList.remove("show");
+        successBox.classList.remove("show");
+
+        const name = document.getElementById("su-name").value;
+        const email = document.getElementById("su-email").value;
+        const phone = document.getElementById("su-phone").value;
+        const password = document.getElementById("su-password").value;
+        const password2 = document.getElementById("su-password2").value;
+
+        if (password !== password2) {
+          errorBox.textContent = "Passwords do not match.";
+          errorBox.classList.add("show");
+          return;
+        }
+
+        const result = await authSignUp({ name, email, phone, password });
+        if (!result.ok) {
+          errorBox.textContent = result.message;
+          errorBox.classList.add("show");
+          return;
+        }
+        successBox.textContent = result.message;
+        successBox.classList.add("show");
+        updateAuthNav();
+        setTimeout(() => {
+          window.location.href = getRedirectTarget("account.html");
+        }, 700);
+      });
+    })();
+  </script>
+</body>
+</html>
